@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: light; scroll-padding-top: 1rem; }
+  html[data-size="-1"] { font-size: 87.5%; }
+  html[data-size="1"] { font-size: 112.5%; }
+  html[data-size="2"] { font-size: 125%; }
+  body { @apply bg-white font-sans text-navy; line-height: 1.7; }
+  h1, h2, h3 { @apply font-head font-semibold; line-height: 1.45; text-wrap: balance; }
+  :focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+  dialog::backdrop { background: rgb(18 39 69 / .75); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6; }
+  .ico { @apply shrink-0; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .art { @apply block h-full w-full; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded border-2 border-navy px-5 py-2 font-head font-medium text-navy transition-colors hover:bg-navy hover:text-white; }
+  .util { @apply grid h-8 min-w-8 place-items-center rounded-sm px-1.5 leading-none text-white hover:bg-white/15; }
+  .util[aria-pressed="true"] { @apply bg-white font-semibold text-navy; }
+
+  .slide-track { transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+  .marquee { animation: marquee 45s linear infinite; }
+  .marquee-box:hover .marquee, .marquee-box:focus-within .marquee, .marquee.paused { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  @media (min-width: 1280px) {
+    .has-sub .sub { visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; }
+    .has-sub:hover .sub, .has-sub.open .sub { visibility: visible; opacity: 1; }
+  }
+  @media (max-width: 1279px) {
+    .has-sub .sub { display: none; }
+    .has-sub.open .sub { display: block; }
+  }
+}
+
+/* โหมดขาว-ดำ */
+html.mono, html.mono dialog { filter: grayscale(1) contrast(1.1); }
+
+/* โหมดพื้นดำ ตัวอักษรเหลือง */
+html.hc, html.hc body, html.hc body *:not(.art, .art *) {
+  background-color: #000 !important; color: #ff0 !important; border-color: #ff0 !important; box-shadow: none !important;
+}
+html.hc body *.hc-clear.hc-clear { background-color: transparent !important; }
+html.hc .hc-line { border: 1px solid #ff0 !important; }
+html.hc .art { filter: grayscale(1) brightness(.55); }
+html.hc a:not(.hc-line) { text-decoration: underline; }
+html.hc body [aria-pressed="true"], html.hc body [aria-selected="true"], html.hc body [aria-current="true"],
+html.hc body [aria-selected="true"] * { background-color: #ff0 !important; color: #000 !important; }
+html.hc #dots [aria-current="true"] span { background-color: #ff0 !important; }
+html.hc :focus-visible { outline-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  .marquee { animation: none; }
+  .marquee-box { overflow-x: auto; }
+}

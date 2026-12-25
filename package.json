@@ -1,0 +1,12 @@
+{
+  "name": "ubonrec4-homepage",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "@fontsource/prompt": "^5.3.1",
+    "@fontsource/sarabun": "^5.3.1",
+    "tailwindcss": "3.4.17"
+  }
+}
