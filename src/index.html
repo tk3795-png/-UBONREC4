@@ -99,7 +99,7 @@
 
 <header>
   <!-- แถบเครื่องมือ -->
-  <div class="bg-navy text-sm text-white">
+  <div class="bg-mist text-sm text-navy">
     <div class="wrap flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 sm:justify-end sm:gap-x-5">
       <div class="flex items-center gap-1" role="group" aria-label="ขนาดตัวอักษร" data-en-label="Text size">
         <span class="mr-1 hidden lg:inline" data-en="Text size">ขนาดตัวอักษร</span>
@@ -119,7 +119,7 @@
       </div>
       <form id="search" role="search" class="relative w-full sm:w-64">
         <label for="q" class="sr-only" data-en="Search this site">ค้นหาในเว็บไซต์</label>
-        <input id="q" type="search" autocomplete="off" placeholder="ค้นหาข่าวหรือบริการ" data-en-ph="Search news or services" class="hc-line h-9 w-full rounded-sm bg-white pl-3 pr-10 text-navy placeholder:text-slate-500">
+        <input id="q" type="search" autocomplete="off" placeholder="ค้นหาข่าวหรือบริการ" data-en-ph="Search news or services" class="hc-line h-9 w-full rounded-full border border-slate-400 bg-white pl-4 pr-10 text-navy placeholder:text-slate-500">
         <button class="absolute right-0 top-0 grid h-9 w-10 place-items-center text-navy" aria-label="ค้นหา" data-en-label="Search"><svg class="ico"><use href="#i-search"/></svg></button>
         <div id="results" hidden class="hc-line absolute inset-x-0 top-full z-50 mt-1 max-h-96 overflow-auto rounded bg-white py-1 text-base text-navy shadow-xl sm:left-auto sm:right-0 sm:w-96" aria-live="polite"></div>
       </form>
@@ -168,17 +168,17 @@
   <!-- ข่าว -->
   <section id="news" class="py-14 lg:py-20" aria-labelledby="h-news">
     <div class="wrap">
-      <h2 id="h-news" class="text-2xl sm:text-3xl" data-en="News and announcements">ข่าวและประกาศ</h2>
-      <div class="mt-4 border-b-2 border-slate-200"><div id="tabs" role="tablist" aria-labelledby="h-news" class="-mb-0.5 flex gap-1 overflow-x-auto"></div></div>
+      <h2 id="h-news" class="text-center text-3xl text-sky sm:text-4xl" data-en="News and announcements">ข่าวและประกาศ</h2>
+      <div class="mt-5 text-center"><div id="tabs" role="tablist" aria-labelledby="h-news" class="hc-line inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#DCEBF7] p-1.5"></div></div>
       <div id="panel" role="tabpanel" tabindex="0" class="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"></div>
-      <div class="mt-10 text-center"><button id="more" class="btn-outline"></button></div>
+      <div class="mt-8 text-right"><button id="more" class="btn-outline"></button></div>
     </div>
   </section>
 
   <!-- อินโฟกราฟิกและวิดีโอ -->
   <section id="media" class="bg-mist py-14 lg:py-20" aria-labelledby="h-media">
     <div class="wrap">
-      <h2 id="h-media" class="text-2xl sm:text-3xl" data-en="Infographics and video">อินโฟกราฟิกและวิดีโอ</h2>
+      <h2 id="h-media" class="text-3xl text-sky sm:text-4xl" data-en="Infographics and video">อินโฟกราฟิกและวิดีโอ</h2>
       <div class="mt-8 grid gap-8 lg:grid-cols-2">
         <div>
           <button id="video" class="hc-line group relative block aspect-video w-full overflow-hidden rounded-md bg-navy" aria-label="เล่นวิดีโอแนะนำหน่วยงาน" data-en-label="Play the introduction video">
@@ -196,7 +196,7 @@
   <!-- หน่วยงานที่เกี่ยวข้อง -->
   <section class="py-12" aria-labelledby="h-agency">
     <div class="wrap flex items-center justify-between gap-4">
-      <h2 id="h-agency" class="text-xl sm:text-2xl" data-en="Related agencies">หน่วยงานที่เกี่ยวข้อง</h2>
+      <h2 id="h-agency" class="text-2xl text-sky sm:text-3xl" data-en="Related agencies">หน่วยงานที่เกี่ยวข้อง</h2>
       <button id="mq-pause" class="hc-line grid h-10 w-10 place-items-center rounded-full border border-slate-300 hover:bg-mist"><svg class="ico"><use href="#i-pause"/></svg></button>
     </div>
     <div class="marquee-box mt-6 overflow-hidden"><div id="agencies" class="marquee flex w-max py-1"></div></div>
@@ -204,7 +204,7 @@
 </main>
 
 <footer id="contact" class="bg-deep text-slate-200">
-  <div class="wrap grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1.4fr_1fr]">
+  <div class="wrap grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.1fr_2fr]">
     <div>
       <div class="flex items-center gap-3">
         <svg class="art !h-12 !w-12 shrink-0" aria-hidden="true"><use href="#lotus"/></svg>
@@ -217,9 +217,9 @@
         <p class="flex gap-3"><svg class="ico mt-1 text-gold"><use href="#i-mail"/></svg><span data-en="contact@example.go.th (sample)">contact@example.go.th (ตัวอย่าง)</span></p>
       </address>
     </div>
-    <nav aria-labelledby="h-map">
+    <nav aria-labelledby="h-map" class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
       <h2 id="h-map" class="text-lg text-white" data-en="Site map">แผนผังเว็บไซต์</h2>
-      <ul id="sitemap" class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2"></ul>
+      <ul id="sitemap" class="mt-4 grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-1 lg:grid-cols-3"></ul>
     </nav>
     <div>
       <h2 class="text-lg text-white" data-en="Visitors">สถิติผู้เข้าชม</h2>
@@ -368,7 +368,9 @@ function renderMenu() {
     ? `<li class="has-sub relative"><button class="flex w-full items-center justify-between gap-1 border-b border-slate-200 px-2 py-3 text-left hover:text-sky xl:border-0 xl:px-3 xl:py-6" aria-expanded="false" aria-controls="sub${i}">${T(m.t)}${ico('down', 'text-sm')}</button>
        <ul id="sub${i}" class="sub hc-line bg-mist py-2 font-sans font-normal xl:absolute xl:top-full xl:w-72 xl:border-t-4 xl:border-gold xl:bg-white xl:shadow-xl ${i > 3 ? 'xl:right-0' : 'xl:left-0'}">${m.sub.map(([t, h]) => `<li><a class="block px-5 py-2 hover:bg-sky hover:text-white" href="${h}">${T(t)}</a></li>`).join('')}</ul></li>`
     : `<li><a class="block border-b border-slate-200 px-2 py-3 hover:text-sky xl:border-0 xl:px-3 xl:py-6" href="${m.href}">${T(m.t)}</a></li>`).join('');
-  $('#sitemap').innerHTML = MENU.map(m => `<li><a class="hover:text-gold hover:underline" href="${m.href || m.sub[0][1]}">${T(m.t)}</a></li>`).join('');
+  const link = (t, h) => `<a class="hover:text-gold hover:underline" href="${h}">${T(t)}</a>`;
+  $('#sitemap').innerHTML = MENU.filter(m => m.sub).map(m => `<li><p class="font-head font-medium text-white">${T(m.t)}</p><ul class="mt-2 space-y-1.5 text-sm">${m.sub.map(([t, h]) => `<li>${link(t, h)}</li>`).join('')}</ul></li>`).join('')
+    + `<li class="space-y-1.5 font-head font-medium text-white">${MENU.filter(m => !m.sub).map(m => `<p>${link(m.t, m.href)}</p>`).join('')}</li>`;
 }
 function closeMenus(except) { $$('.has-sub.open').forEach(li => { if (li !== except) { li.classList.remove('open'); $('button', li).setAttribute('aria-expanded', false); } }); }
 $('#menu').addEventListener('click', e => {
@@ -389,7 +391,7 @@ function renderHero() {
       <div class="hc-clear wrap pb-32 pt-6 text-white xl:px-20 xl:pb-28 xl:pt-0"><div class="max-w-2xl xl:max-w-[min(29rem,34vw)]">
         <h2 class="text-2xl sm:text-3xl xl:text-[2.6rem] xl:leading-[1.4]">${phrases(T(s.h))}</h2>
         <p class="mt-3 max-w-md sm:text-lg">${T(s.p)}</p>
-        <a href="${s.href}" class="hc-line mt-5 inline-block rounded bg-gold px-6 py-2.5 font-head font-medium text-navy hover:bg-white">${T(['ดูรายละเอียด', 'View details'])}</a>
+        <a href="${s.href}" class="hc-line mt-5 inline-block rounded-full bg-gold px-7 py-2.5 font-head font-medium text-navy hover:bg-white">${T(['ดูรายละเอียด', 'View details'])}</a>
       </div></div></div></div>`).join('');
   $('#dots').innerHTML = SLIDES.map((_, i) => `<button class="hc-clear group grid h-8 w-8 place-items-center" data-i="${i}" aria-label="${T(['สไลด์ที่', 'Slide'])} ${i + 1}"><span class="hc-line block h-3 w-3 rounded-full border-2 border-white transition-all group-aria-[current=true]:w-7 group-aria-[current=true]:border-gold group-aria-[current=true]:bg-gold"></span></button>`).join('');
   go(cur);
@@ -428,7 +430,7 @@ const thumb = a => crop[a]
   ? `<svg class="art" viewBox="${crop[a]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-${a}" width="1600" height="600"/></svg>`
   : `<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#DCE8F3" d="M0 0h320v180H0z"/><path fill="#B9D2E8" d="M112 34h112v160H112z"/><path fill="#fff" d="M104 26h112v160H104z"/><path fill="#0077C8" d="M104 26h112v7H104z"/><path fill="#C9D6E2" d="M118 104h84v5h-84zM118 117h84v5h-84zM118 130h84v5h-84zM118 143h84v5h-84zM118 156h50v5h-50z"/><use href="#i-${a}" x="140" y="46" width="40" height="40" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function renderNews() {
-  $('#tabs').innerHTML = NEWS.map(c => `<button role="tab" id="tab-${c.id}" data-tab="${c.id}" aria-controls="panel" aria-selected="${c.id === tab}" tabindex="${c.id === tab ? 0 : -1}" class="whitespace-nowrap border-b-4 border-transparent px-4 py-3 font-head font-medium text-slate-600 -outline-offset-4 hover:text-sky aria-selected:border-sky aria-selected:text-navy">${T(c.t)}</button>`).join('');
+  $('#tabs').innerHTML = NEWS.map(c => `<button role="tab" id="tab-${c.id}" data-tab="${c.id}" aria-controls="panel" aria-selected="${c.id === tab}" tabindex="${c.id === tab ? 0 : -1}" class="whitespace-nowrap rounded-full px-5 py-2 font-head font-medium text-navy -outline-offset-4 hover:bg-white aria-selected:bg-navy aria-selected:text-white">${T(c.t)}</button>`).join('');
   const c = NEWS.find(c => c.id === tab), list = showAll ? c.items : c.items.slice(0, 3);
   $('#panel').setAttribute('aria-labelledby', 'tab-' + tab);
   $('#panel').innerHTML = list.map(([d, a, t], i) => `<article class="group relative flex flex-col">
